@@ -1,8 +1,8 @@
 import React from 'react';
-import { ImageCatalog } from './components/ImageCatalog';
+import AshitoElenaSanctuaire from './components/AshitoElenaSanctuaire';
 
 function App() {
-  return <ImageCatalog />;
+  return <AshitoElenaSanctuaire />;
 }
 
 export default App;

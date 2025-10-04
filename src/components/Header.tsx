@@ -6,7 +6,6 @@ interface HeaderProps {
   onFilterChange: (value: string) => void;
   viewMode: 'grid' | 'table';
   onViewModeChange: (mode: 'grid' | 'table') => void;
-  darkMode: boolean;
   onDarkModeToggle: () => void;
 }
 
@@ -15,7 +14,6 @@ export function Header({
   onFilterChange, 
   viewMode,
   onViewModeChange,
-  darkMode,
   onDarkModeToggle
 }: HeaderProps) {
   return (
