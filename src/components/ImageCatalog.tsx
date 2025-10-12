@@ -5,6 +5,8 @@ import { CardGallery } from './CardGallery';
 import { Header } from './Header';
 import { useImageCatalog } from '../hooks/useImageCatalog';
 
+import AshitoElenaSanctuaire from './AshitoElenaSanctuaire';
+
 export function ImageCatalog() {
   const {
     images,
@@ -17,6 +19,7 @@ export function ImageCatalog() {
   } = useImageCatalog();
 
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [showSanctuaire, setShowSanctuaire] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('darkMode') === 'true' ||
@@ -38,6 +41,14 @@ export function ImageCatalog() {
     setDarkMode(prev => !prev);
   };
 
+  const toggleSanctuaire = () => {
+    setShowSanctuaire(prev => !prev);
+  };
+
+  if (showSanctuaire) {
+    return <AshitoElenaSanctuaire />;
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
@@ -46,8 +57,8 @@ export function ImageCatalog() {
           onFilterChange={setFilter}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
-          darkMode={darkMode}
           onDarkModeToggle={toggleDarkMode}
+          onToggleSanctuaire={toggleSanctuaire}
         />
         
         <ImageForm onAddImage={addImage} />

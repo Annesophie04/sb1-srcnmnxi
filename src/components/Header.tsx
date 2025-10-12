@@ -6,8 +6,8 @@ interface HeaderProps {
   onFilterChange: (value: string) => void;
   viewMode: 'grid' | 'table';
   onViewModeChange: (mode: 'grid' | 'table') => void;
-  darkMode: boolean;
   onDarkModeToggle: () => void;
+  onToggleSanctuaire: () => void;
 }
 
 export function Header({ 
@@ -15,8 +15,8 @@ export function Header({
   onFilterChange, 
   viewMode,
   onViewModeChange,
-  darkMode,
-  onDarkModeToggle
+  onDarkModeToggle,
+  onToggleSanctuaire
 }: HeaderProps) {
   return (
     <header className="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4 mb-8">
@@ -72,6 +72,13 @@ export function Header({
             aria-label="Toggle dark mode"
           >
             <SunMoon size={18} />
+          </button>
+
+          <button
+            onClick={onToggleSanctuaire}
+            className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            Sanctuaire
           </button>
         </div>
       </div>
